@@ -1,0 +1,13 @@
+services:
+  telegram:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:4180:4180"
+    volumes:
+      - telegram-session:/state
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  telegram-session:
